@@ -47,6 +47,8 @@ export function settingsScreen(root) {
   main.append(h('div.section-title', 'Practice'));
   main.append(h('div.panel',
     h('div.row', h('span.lbl', 'Questions per session'), seg([[10, '10'], [20, '20'], [30, '30']], 'sessionLength')),
+    h('div.row', h('span.lbl', 'Answer with', h('span.hint', 'Tap the fretboard / keyboard where it makes sense')),
+      seg([['buttons', 'Buttons'], ['instrument', 'Instrument']], 'answerMode')),
     toggle('autoAdvance', 'Auto-advance', 'Move on after a right answer'),
     toggle('solfege', 'Solfège', 'Show Do Re Mi next to scale degrees'),
     toggle('flats', 'Use flats', 'Show D♭ instead of C♯'),

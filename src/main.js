@@ -10,6 +10,7 @@ import { sessionScreen } from './ui/screens/session.js';
 import { resultsScreen } from './ui/screens/results.js';
 import { statsScreen } from './ui/screens/stats.js';
 import { dataScreen } from './ui/screens/data.js';
+import { micSessionScreen } from './ui/screens/mic-session.js';
 
 route(/^$/, homeScreen);
 route(/^sound$/, soundCheckScreen);
@@ -19,6 +20,7 @@ route(/^play\/([a-z]+)\/(\d+|custom)$/, sessionScreen);
 route(/^results$/, resultsScreen);
 route(/^stats$/, statsScreen);
 route(/^data$/, dataScreen);
+route(/^mic\/(\d+)$/, micSessionScreen);
 
 function applyTheme() {
   const t = settings().theme;

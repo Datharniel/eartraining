@@ -169,3 +169,7 @@ input[type='range'] { accent-color: var(--focus); width: 140px; }
 .chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 12px; font-weight: 600; cursor: pointer; color: var(--muted); }
 .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sticky-cta { position: sticky; bottom: 0; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); z-index: 2; }
+.feedback .panel { grid-template-columns: minmax(0, 1fr); }
+.fretboard, .keyboard { max-width: 100%; }
+main { min-width: 0; }
+#app { overflow-x: hidden; }

@@ -1,6 +1,6 @@
 // Offline support: precache the app, then serve from cache and refresh in the background.
 // The FILES list and CACHE name are rewritten by `npm run sw` (tools/build-sw.mjs).
-const CACHE = 'earmap-5e6bc50cf1';
+const CACHE = 'earmap-6592792c72';
 const FILES = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const FILES = [
   "./manifest.webmanifest",
   "./src/audio/dsp.js",
   "./src/audio/engine.js",
+  "./src/audio/mic.js",
   "./src/audio/pitch.js",
   "./src/main.js",
   "./src/store.js",
@@ -19,6 +20,7 @@ const FILES = [
   "./src/trainer/exercises/chords.js",
   "./src/trainer/exercises/degrees.js",
   "./src/trainer/exercises/intervals.js",
+  "./src/trainer/exercises/sing.js",
   "./src/trainer/history.js",
   "./src/trainer/playback.js",
   "./src/trainer/progress.js",
@@ -33,6 +35,7 @@ const FILES = [
   "./src/ui/screens/data.js",
   "./src/ui/screens/exercise.js",
   "./src/ui/screens/home.js",
+  "./src/ui/screens/mic-session.js",
   "./src/ui/screens/results.js",
   "./src/ui/screens/session.js",
   "./src/ui/screens/settings.js",

@@ -2,6 +2,7 @@
 import intervals from './exercises/intervals.js';
 import chords from './exercises/chords.js';
 import degrees from './exercises/degrees.js';
+import sing from './exercises/sing.js';
 
 export const EXERCISES = [
   { id: 'intervals', title: 'Intervals', blurb: 'Hear two notes, name the distance', badge: 'P5', color: 'var(--fifth)', module: intervals },
@@ -9,8 +10,14 @@ export const EXERCISES = [
   { id: 'degrees', title: 'Scale degrees', blurb: 'Hear the key, then place the note', badge: '♭3', color: 'var(--third)', module: degrees },
   { id: 'progressions', title: 'Progressions', blurb: 'Name chords by Roman numeral', badge: 'IV', color: 'var(--root)' },
   { id: 'melody', title: 'Melodic dictation', blurb: 'Play back short phrases', badge: '♪', color: 'var(--ext)' },
-  { id: 'sing', title: 'Sing or play it', blurb: 'Answer through the microphone', badge: '🎤', color: 'var(--muted)' },
+  { id: 'sing', title: 'Sing or play it', blurb: 'Answer through the microphone', badge: '🎤', color: 'var(--muted)', module: sing },
 ].map((e) => ({ ...e, available: !!e.module }));
+
+/** Route that starts a session for an exercise and level ('custom' for custom sets). */
+export function playRoute(id, level) {
+  const e = exercise(id);
+  return e?.module?.screen === 'mic' ? `mic/${level}` : `play/${id}/${level}`;
+}
 
 export function exercise(id) {
   return EXERCISES.find((e) => e.id === id);

@@ -2,7 +2,7 @@
 import { h } from '../dom.js';
 import { go } from '../router.js';
 import { header, instrumentSwitch } from './common.js';
-import { exercise } from '../../trainer/registry.js';
+import { exercise, playRoute } from '../../trainer/registry.js';
 import { customConfig, saveCustom } from '../../trainer/custom.js';
 import { exState, setLevel, levelStats, unlockAll, UNLOCK_WINDOW } from '../../trainer/progress.js';
 
@@ -19,7 +19,7 @@ export function exerciseScreen(root, [id]) {
   const list = h('div.list');
   main.append(list);
 
-  const start = h('button.btn.big.wide', { style: { marginTop: '18px' }, onclick: () => go(`play/${id}/${exState(id).level}`) }, 'Start');
+  const start = h('button.btn.big.wide', { style: { marginTop: '18px' }, onclick: () => go(playRoute(id, exState(id).level)) }, 'Start');
 
   const paint = () => {
     list.replaceChildren();

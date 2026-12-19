@@ -38,11 +38,11 @@ Each milestone ends with something usable. Tick boxes as you go.
 - [ ] Release v0.1 and test with 3–5 people
 
 ## M3 — Answer like a musician
-- [ ] Fretboard input for guitar (reuse Fretmap's fretboard rendering, tunings, left-handed)
-- [ ] Keyboard input for piano (1–3 octaves, scrollable)
-- [ ] Mixed mode: alternate guitar and piano sounds so the skill transfers
-- [ ] Mic input: play or sing single notes, graded with pitch detection
-- [ ] "Show me" after each answer: on the fretboard or on the keyboard
+- [x] Fretboard input for guitar (reuse Fretmap's fretboard rendering, tunings, left-handed)
+- [x] Keyboard input for piano (1–3 octaves, scrollable)
+- [x] Mixed mode: alternate guitar and piano sounds so the skill transfers
+- [x] Mic input: play or sing single notes, graded with pitch detection
+- [x] "Show me" after each answer: on the fretboard or on the keyboard
 
 ## M4 — Harmony & composition
 - [ ] Chord progressions with Roman numerals (major, then minor)

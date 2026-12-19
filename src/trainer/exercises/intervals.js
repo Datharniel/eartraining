@@ -1,6 +1,6 @@
 // Intervals: two notes, name the distance.
 import * as audio from '../../audio/engine.js';
-import { interval, SONG_HINTS } from '../../theory/intervals.js';
+import { interval, intervalFromSemis, SONG_HINTS } from '../../theory/intervals.js';
 import { noteName } from '../../theory/notes.js';
 import { settings } from '../../store.js';
 
@@ -74,6 +74,13 @@ export default {
         return playNotes(first, other);
       },
       show: { notes: [first, second] },
+      // Answer on the instrument: the first note is shown, tap the second.
+      reference: [first],
+      instrumentPrompt: dir === 'down' ? 'First note is marked. Tap the second (lower) note.' : 'First note is marked. Tap the second note.',
+      fromInstrument: (midi) => {
+        const d = dir === 'down' ? first - midi : midi - first;
+        return d >= 1 && d <= 12 ? intervalFromSemis(d).id : null;
+      },
     };
   },
 };

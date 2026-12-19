@@ -128,6 +128,9 @@ export default {
         return audio.note(n, { inst, when: t, dur: 1.4 });
       },
       show: { notes: [target], tonic },
+      reference: [tonic],
+      instrumentPrompt: 'Tonic is marked. Tap the note you heard (any octave).',
+      fromInstrument: (midi) => DEGREES[pitchClass(midi - tonicPc)].id,
     };
   },
 };

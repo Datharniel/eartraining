@@ -78,7 +78,7 @@ export function sessionScreen(root, [id, levelStr]) {
     renderAnswers();
     input.replaceChildren();
     if (settings().answerMode === 'instrument') {
-      const el = answerInput(q, { onAnswer: answer, flats: settings().flats });
+      const el = answerInput(q, { onAnswer: answer, leftHanded: settings().leftHanded });
       if (el) input.append(el);
     }
     setTimeout(() => { if (!disposed) play(); }, 250);
