@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.2
+- Updates show up the next time you open the app (no more stale offline copy)
+
 ## 0.6.1
 - After any answer, the app waits for you to tap Next, so you have time to study the chord on the fretboard or keyboard (auto-advance is now an opt-in setting)
 - Next is a clear accent-coloured button; the answer panel scrolls into view

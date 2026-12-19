@@ -1,6 +1,6 @@
 // Offline support: precache the app, then serve from cache and refresh in the background.
 // The FILES list and CACHE name are rewritten by `npm run sw` (tools/build-sw.mjs).
-const CACHE = 'earmap-1ef39e4642';
+const CACHE = 'earmap-f980d3a305';
 const FILES = [
   "./",
   "./index.html",
@@ -90,7 +90,12 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache, so a new version never precaches stale files.
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (e) => {
