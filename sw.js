@@ -1,6 +1,6 @@
 // Offline support: precache the app, then serve from cache and refresh in the background.
 // The FILES list and CACHE name are rewritten by `npm run sw` (tools/build-sw.mjs).
-const CACHE = 'earmap-9d84e44765';
+const CACHE = 'earmap-5e6bc50cf1';
 const FILES = [
   "./",
   "./index.html",
@@ -16,6 +16,8 @@ const FILES = [
   "./src/theory/keys.js",
   "./src/theory/notes.js",
   "./src/trainer/custom.js",
+  "./src/trainer/exercises/chords.js",
+  "./src/trainer/exercises/degrees.js",
   "./src/trainer/exercises/intervals.js",
   "./src/trainer/history.js",
   "./src/trainer/playback.js",
@@ -23,16 +25,19 @@ const FILES = [
   "./src/trainer/registry.js",
   "./src/trainer/session.js",
   "./src/trainer/srs.js",
+  "./src/trainer/stats.js",
   "./src/ui/dom.js",
   "./src/ui/instrument-view.js",
   "./src/ui/router.js",
   "./src/ui/screens/common.js",
+  "./src/ui/screens/data.js",
   "./src/ui/screens/exercise.js",
   "./src/ui/screens/home.js",
   "./src/ui/screens/results.js",
   "./src/ui/screens/session.js",
   "./src/ui/screens/settings.js",
   "./src/ui/screens/soundcheck.js",
+  "./src/ui/screens/stats.js",
   "./src/version.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",

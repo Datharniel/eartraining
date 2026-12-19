@@ -8,6 +8,8 @@ import { settingsScreen } from './ui/screens/settings.js';
 import { exerciseScreen } from './ui/screens/exercise.js';
 import { sessionScreen } from './ui/screens/session.js';
 import { resultsScreen } from './ui/screens/results.js';
+import { statsScreen } from './ui/screens/stats.js';
+import { dataScreen } from './ui/screens/data.js';
 
 route(/^$/, homeScreen);
 route(/^sound$/, soundCheckScreen);
@@ -15,6 +17,8 @@ route(/^settings$/, settingsScreen);
 route(/^ex\/([a-z]+)$/, exerciseScreen);
 route(/^play\/([a-z]+)\/(\d+|custom)$/, sessionScreen);
 route(/^results$/, resultsScreen);
+route(/^stats$/, statsScreen);
+route(/^data$/, dataScreen);
 
 function applyTheme() {
   const t = settings().theme;

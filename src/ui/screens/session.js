@@ -128,7 +128,7 @@ export function sessionScreen(root, [id, levelStr]) {
       h('button.btn.ghost', { onclick: () => { cancelAdvance(); play(); } }, icon('replay'), ' Again'),
     ];
     if (!ok && q.playChoice && q.parts.length === 1) {
-      actions.push(h('button.btn.ghost', { onclick: () => { cancelAdvance(); audio.stopAll(); setPlaying(q.playChoice(choiceId)); } }, `Hear ${choiceId}`));
+      actions.push(h('button.btn.ghost', { onclick: () => { cancelAdvance(); audio.stopAll(); setPlaying(q.playChoice(choiceId)); } }, `Hear ${choiceLabel(choiceId)}`));
     }
     if (q.resolve) actions.push(h('button.btn.ghost', { onclick: () => { cancelAdvance(); audio.stopAll(); setPlaying(q.resolve()); } }, 'Resolve'));
     actions.push(h('button.btn', { onclick: nextQuestion }, session.results.length >= session.length ? 'Finish' : 'Next'));
@@ -141,6 +141,11 @@ export function sessionScreen(root, [id, levelStr]) {
     const reveal = revealView(q, { flats: settings().flats, leftHanded: settings().leftHanded });
     if (reveal) panel.append(reveal);
     feedback.replaceChildren(panel);
+  }
+
+  function choiceLabel(id) {
+    const c = ex.choices(level, q).find((x) => x.id === id);
+    return c ? c.label : id;
   }
 
   function cancelAdvance() {

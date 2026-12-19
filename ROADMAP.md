@@ -28,12 +28,13 @@ Each milestone ends with something usable. Tick boxes as you go.
 ## M2 — MVP
 *Goal: something I'd use daily and share with a few students.*
 
-- [ ] Chord quality exercise (triads → 7ths)
-- [ ] Scale degree exercise with cadence / drone
-- [ ] Adaptive weighting + level unlocking
-- [ ] Attempt history in IndexedDB
-- [ ] Stats screen: accuracy per item, confusion matrix, streak
-- [ ] Song-reference hints for intervals
+- [x] Chord quality exercise (triads → 7ths)
+- [x] Scale degree exercise with cadence / drone
+- [x] Adaptive weighting + level unlocking
+- [x] Attempt history in IndexedDB
+- [x] Stats screen: accuracy per item, confusion matrix, streak
+- [x] Song-reference hints for intervals
+- [x] Export / import / reset progress
 - [ ] Release v0.1 and test with 3–5 people
 
 ## M3 — Answer like a musician

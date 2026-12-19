@@ -22,7 +22,7 @@ function open() {
 
 /** attempt: { ex, level, item, answer, correct, ms, inst, key?, input? } — timestamp added here. */
 export async function addAttempt(attempt) {
-  const a = { ...attempt, t: Date.now() };
+  const a = { t: Date.now(), ...attempt };
   const db = await open();
   if (!db) {
     memory.push(a);

@@ -33,7 +33,7 @@ export function withCustomLevel(ex) {
   if (!ex.custom) return ex;
   const cfg = customConfig(ex);
   const base = ex.levels[ex.levels.length - 1];
-  const level = { ...base, name: 'Custom', desc: 'Your own selection', items: cfg.items, custom: true };
+  const level = { ...base, ...(ex.custom.levelDefaults || {}), name: 'Custom', desc: 'Your own selection', items: cfg.items, custom: true };
   if (ex.custom.options) level[ex.custom.options.key] = cfg.option;
   return Object.assign(Object.create(Object.getPrototypeOf(ex)), ex, { levels: [...ex.levels, level] });
 }
