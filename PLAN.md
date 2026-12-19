@@ -32,7 +32,7 @@ Option for later: wrap with Capacitor for App Store / Play Store if a PWA isn't 
 ## 4. Architecture
 
 ```
-earmap/
+eartraining/
   index.html            app shell
   manifest.webmanifest  PWA install info
   sw.js                 offline cache
