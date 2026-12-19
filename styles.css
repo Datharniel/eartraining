@@ -271,3 +271,4 @@ main { min-width: 0; }
 .session .ans.correct { background: var(--good); border-color: var(--good); color: #fff; }
 .session .ans.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
 .note-chips:empty { display: none; }
+.btn.next-btn { background: var(--accent); border-color: var(--accent); color: #fff; margin-left: auto; padding-inline: 22px; }

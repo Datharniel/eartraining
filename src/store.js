@@ -7,7 +7,7 @@ export const DEFAULTS = {
   volume: 0.9,
   flats: false, // show Db instead of C#
   sessionLength: 20,
-  autoAdvance: true, // go to the next question after a right answer
+  autoAdvance: false, // go to the next question by itself after a right answer (off: wait for Next)
   solfege: false, // show Do Re Mi next to scale degrees
   leftHanded: false,
   answerMode: 'buttons', // 'buttons' | 'instrument'
@@ -19,7 +19,13 @@ const listeners = new Set();
 
 function load() {
   try {
-    return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}') };
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    // v2: auto-advance became opt-in, so reset the old default for everyone once.
+    if ((saved.v || 1) < 2) {
+      delete saved.autoAdvance;
+      saved.v = 2;
+    }
+    return { ...DEFAULTS, ...saved };
   } catch {
     return { ...DEFAULTS };
   }

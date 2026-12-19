@@ -134,7 +134,7 @@ export function sessionScreen(root, [id, levelStr]) {
       actions.push(h('button.btn.ghost', { onclick: () => { cancelAdvance(); audio.stopAll(); setPlaying(q.playChoice(choiceId)); } }, `Hear ${choiceLabel(choiceId)}`));
     }
     if (q.resolve) actions.push(h('button.btn.ghost', { onclick: () => { cancelAdvance(); audio.stopAll(); setPlaying(q.resolve()); } }, 'Resolve'));
-    actions.push(h('button.btn', { onclick: nextQuestion }, session.results.length >= session.length ? 'Finish' : 'Next'));
+    actions.push(h('button.btn.next-btn', { onclick: nextQuestion }, session.results.length >= session.length ? 'Finish' : 'Next →'));
     const hint = q.hint?.();
     const panel = h('div.panel' + (ok ? '.good' : '.bad'),
       h('div.verdict' + (ok ? '.good' : '.bad'), ok ? 'Right!' : 'Not quite'),
@@ -144,6 +144,7 @@ export function sessionScreen(root, [id, levelStr]) {
     const reveal = revealView(q, { flats: settings().flats, leftHanded: settings().leftHanded });
     if (reveal) panel.append(reveal);
     feedback.replaceChildren(panel);
+    requestAnimationFrame(() => panel.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   }
 
   function choiceLabel(id) {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1
+- After any answer, the app waits for you to tap Next, so you have time to study the chord on the fretboard or keyboard (auto-advance is now an opt-in setting)
+- Next is a clear accent-coloured button; the answer panel scrolls into view
+
 ## 0.6.0 — real instruments, livelier look
 - Real recorded sounds: Salamander Grand Piano and University of Iowa acoustic guitar, each note pitch-corrected and loudness-matched (synth voices remain as a fallback)
 - Tap a level to start it straight away

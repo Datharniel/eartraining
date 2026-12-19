@@ -110,7 +110,7 @@ export function micSessionScreen(root, [levelStr]) {
       h('div', q.describe()),
       h('div.actions',
         h('button.btn.ghost', { onclick: () => { audio.stopAll(); q.playTarget(); } }, 'Hear it'),
-        h('button.btn', { onclick: nextQuestion }, session.results.length >= session.length ? 'Finish' : 'Next')));
+        h('button.btn.next-btn', { onclick: nextQuestion }, session.results.length >= session.length ? 'Finish' : 'Next →')));
     const rv = revealView(q, { flats: settings().flats, leftHanded: settings().leftHanded });
     if (rv) panel.append(rv);
     feedback.replaceChildren(panel);

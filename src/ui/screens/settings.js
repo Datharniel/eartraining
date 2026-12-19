@@ -50,7 +50,7 @@ export function settingsScreen(root) {
     h('div.row', h('span.lbl', 'Daily goal', h('span.hint', 'Answers per day')), seg([[0, 'Off'], [30, '30'], [50, '50'], [100, '100']], 'dailyGoal')),
     h('div.row', h('span.lbl', 'Answer with', h('span.hint', 'Tap the fretboard / keyboard where it makes sense')),
       seg([['buttons', 'Buttons'], ['instrument', 'Instrument']], 'answerMode')),
-    toggle('autoAdvance', 'Auto-advance', 'Move on after a right answer'),
+    toggle('autoAdvance', 'Auto-advance', 'Skip to the next question by itself after a right answer'),
     toggle('solfege', 'Solfège', 'Show Do Re Mi next to scale degrees'),
     toggle('flats', 'Use flats', 'Show D♭ instead of C♯'),
     toggle('leftHanded', 'Left-handed fretboard'),
