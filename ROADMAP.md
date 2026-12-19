@@ -9,7 +9,10 @@ Each milestone ends with something usable. Tick boxes as you go.
 - [ ] App shell: `index.html`, dark theme matching Fretmap, mobile layout
 - [ ] Theory engine: notes, intervals, chords, keys — with unit tests
 - [ ] Audio engine: AudioContext, unlock on first tap, scheduled playback
-- [ ] Sampler: guitar samples, play any MIDI note
+- [ ] Guitar and piano voices: play any note, interval or chord on either
+- [ ] Instrument switch (guitar / piano) saved in settings
+- [ ] Guitar chord shapes and piano voicings in the theory engine
+- [ ] Sound check screen to hear both instruments
 - [ ] PWA: manifest, icons, service worker, works offline
 
 ## M1 — Intervals (first playable)
@@ -33,21 +36,22 @@ Each milestone ends with something usable. Tick boxes as you go.
 - [ ] Release v0.1 and test with 3–5 people
 
 ## M3 — Answer like a musician
-- [ ] Fretboard input (reuse Fretmap's fretboard rendering, tunings, left-handed)
-- [ ] Piano keyboard input
+- [ ] Fretboard input for guitar (reuse Fretmap's fretboard rendering, tunings, left-handed)
+- [ ] Keyboard input for piano (1–3 octaves, scrollable)
+- [ ] Mixed mode: alternate guitar and piano sounds so the skill transfers
 - [ ] Mic input: play or sing single notes, graded with pitch detection
-- [ ] "Show on fretboard" after each answer
+- [ ] "Show me" after each answer: on the fretboard or on the keyboard
 
 ## M4 — Harmony & composition
 - [ ] Chord progressions with Roman numerals (major, then minor)
 - [ ] Melodic dictation (3–5 notes)
-- [ ] Chord inversions and voicings (open vs. close, guitar shapes)
+- [ ] Chord inversions and voicings (guitar shapes; piano close/open/two-hand)
 - [ ] Custom drills: build your own set of items
 
 ## M5 — Polish & reach
 - [ ] Daily goal + reminder (where the platform allows)
 - [ ] Export/import progress (JSON)
-- [ ] Piano and clean/distorted guitar sound packs
+- [ ] Sampled sound packs: grand/upright piano, clean/distorted/nylon guitar
 - [ ] Accessibility: screen reader labels, colour-blind safe feedback
 - [ ] Portuguese translation
 - [ ] Link Fretmap ↔ Earmap (open a chord/scale from one in the other)

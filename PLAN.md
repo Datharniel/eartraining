@@ -4,14 +4,29 @@
 
 A mobile-first ear-training app that builds **usable relative pitch** for playing and composing, not party-trick absolute pitch. Every exercise should answer: *"would this help me figure out a song, or write the one in my head?"*
 
-Who it's for: guitar/bass students (Musora-style learners), hobby songwriters, and me.
+Who it's for: **guitar and piano** students (Musora-style learners), hobby songwriters, and me. Both instruments are first-class — neither is an afterthought.
+
+### Guitar and piano
+
+The user picks an instrument (and can switch any time). It drives:
+
+| | Guitar | Piano |
+|---|---|---|
+| Sound | Plucked steel/nylon string | Acoustic piano |
+| Default range | E2–E5 | C3–C6 (wider as you level up) |
+| Chord voicings | Real guitar shapes (open, barre, power chords) | Close and open voicings, inversions, two hands |
+| Answer input | Fretboard (tunings, left-handed, from Fretmap) | Keyboard (1–3 octaves, scrollable) |
+| "Show me" after answering | Where it lies on the neck | Which keys |
+| Mic input | Single notes | Single notes |
+
+Training on *your* instrument's timbre matters: a major third on a piano and on a distorted guitar feel different at first. Later, a "mixed" mode alternates timbres so the skill transfers.
 
 ## 2. Principles
 
 1. **Context first.** Most exercises start by establishing a key (drone or I–IV–V–I cadence). Isolated sounds come second.
 2. **Adaptive, not random.** Spaced repetition: items you miss come back sooner; items you nail fade out.
 3. **Answer like a musician.** Buttons for speed, but also fretboard, keyboard and microphone answers.
-4. **Real timbres.** Sampled guitar and piano, not just sine waves.
+4. **Real timbres.** Guitar and piano sounds, never bare sine waves.
 5. **Same DNA as Fretmap.** Static site, no build required to run, GitHub Pages, offline, no account, data in the browser, PolyForm Noncommercial.
 
 ## 3. Platform & stack
@@ -21,7 +36,7 @@ Who it's for: guitar/bass students (Musora-style learners), hobby songwriters, a
 | App type | Installable PWA | Works on iOS + Android from one codebase; matches Fretmap |
 | Language | Vanilla JS (ES modules) | No toolchain; easy to share code with Fretmap |
 | Audio | Web Audio API (+ sample player) | Precise scheduling, low latency |
-| Samples | Small set of guitar + piano notes, pitch-shifted between sampled notes | Real timbre, small download |
+| Guitar + piano sound | M0: synthesized in the browser (Karplus-Strong string for guitar, additive piano model). Later: optional sampled sound packs | Zero download, works offline from day one; samples add realism later |
 | Pitch detection | YIN / autocorrelation on mic input | Already proven by Fretmap's tuner |
 | Storage | localStorage → IndexedDB for history | Private, offline |
 | Hosting | GitHub Pages | Free, same as Fretmap |
@@ -44,7 +59,7 @@ eartraining/
       keys.js           scales, diatonic chords, Roman numerals
     audio/
       engine.js         AudioContext, scheduler, unlock-on-tap (iOS)
-      sampler.js        loads samples, plays any MIDI note
+      instruments.js    guitar + piano voices, play any MIDI note
       pitch.js          mic pitch detection
     trainer/
       exercises/        one module per exercise type (generate question, check answer)
@@ -54,7 +69,6 @@ eartraining/
     ui/
       screens/          home, exercise, results, stats, settings
       inputs/           buttons, fretboard, keyboard, mic
-  samples/
   tests/
 ```
 
@@ -103,7 +117,7 @@ Composition tie-in: after each answer, a "hear it in a song" hint (e.g. "P4 up =
 |---|---|
 | iOS Web Audio needs a user tap, can be muted by the silent switch | Unlock audio on first tap; explain silent-switch in settings |
 | Audio timing jitter on cheap phones | Schedule with AudioContext time, not setTimeout |
-| Sample download size | Sample every 3rd semitone, pitch-shift between; lazy-load piano |
+| Synth sounds less real than samples | Good enough to train relative pitch; sampled packs are an M5 option, lazy-loaded |
 | Mic pitch detection on chords | Only use mic for single notes |
 | Scope creep | Ship the MVP (milestones 0–2) before anything else |
 
