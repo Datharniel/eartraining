@@ -19,11 +19,11 @@ Each milestone ends with something usable. Tick boxes as you go.
 ## M1 — Intervals (first playable)
 *Goal: a real practice session on one exercise.*
 
-- [ ] Exercise contract + session runner (10/20/30 questions)
-- [ ] Intervals: ascending, descending, harmonic
-- [ ] Answer buttons, replay, "play the correct one", feedback sound
-- [ ] Results screen: score, time, what you missed
-- [ ] Settings: instrument sound, range, which intervals
+- [x] Exercise contract + session runner (10/20/30 questions)
+- [x] Intervals: ascending, descending, harmonic
+- [x] Answer buttons, replay, "play the correct one", feedback sound
+- [x] Results screen: score, time, what you missed
+- [x] Settings: instrument, session length, custom interval sets + direction
 
 ## M2 — MVP
 *Goal: something I'd use daily and share with a few students.*
