@@ -45,10 +45,10 @@ Each milestone ends with something usable. Tick boxes as you go.
 - [x] "Show me" after each answer: on the fretboard or on the keyboard
 
 ## M4 — Harmony & composition
-- [ ] Chord progressions with Roman numerals (major, then minor)
-- [ ] Melodic dictation (3–5 notes)
-- [ ] Chord inversions and voicings (guitar shapes; piano close/open/two-hand)
-- [ ] Custom drills: build your own set of items
+- [x] Chord progressions with Roman numerals (major, minor, 7ths) with smooth piano voice leading
+- [x] Melodic dictation (3–5 notes, major and minor), answer by degree or on the instrument
+- [x] Chord inversions exercise; varied voicings (guitar shapes; piano close/open/two-hand)
+- [x] Custom drills: build your own set of items
 
 ## M5 — Polish & reach
 - [ ] Daily goal + reminder (where the platform allows)

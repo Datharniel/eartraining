@@ -10,7 +10,7 @@ const ROLE_COLORS = ['var(--root)', 'var(--fifth)', 'var(--third)', 'var(--seven
 // ---------------------------------------------------------------- fretboard
 
 /** Place MIDI notes on strings/frets with the smallest hand span. Returns [{ s, f, midi }]. */
-export function placeOnFretboard(midis, tuning = STANDARD_TUNING, maxFret = 15) {
+export function placeOnFretboard(midis, { tuning = STANDARD_TUNING, maxFret = 15, distinct = false } = {}) {
   const opts = midis.map((m) => {
     const o = [];
     tuning.forEach((open, s) => {
@@ -26,10 +26,15 @@ export function placeOnFretboard(midis, tuning = STANDARD_TUNING, maxFret = 15) 
   const rec = (i) => {
     if (i === opts.length) {
       const strings = new Set(pick.map((p) => p.s));
-      if (strings.size < pick.length && midis.length <= tuning.length) return;
-      const fr = pick.map((p) => p.f).filter((f) => f > 0);
-      const span = fr.length ? Math.max(...fr) - Math.min(...fr) : 0;
-      const score = span * 10 + (fr.length ? Math.min(...fr) : 0);
+      if (distinct && strings.size < pick.length && midis.length <= tuning.length) return;
+      // Same note twice in a melody: keep it in the same place.
+      for (let a = 0; a < pick.length; a++) for (let b = a + 1; b < pick.length; b++) {
+        if (pick[a].midi === pick[b].midi && (pick[a].s !== pick[b].s)) return;
+      }
+      const fr = pick.map((p) => p.f);
+      const span = Math.max(...fr) - Math.min(...fr);
+      if (span > 5) return;
+      const score = span * 10 + Math.min(...fr) + (span <= 3 ? 0 : 15);
       if (score < bestScore) {
         bestScore = score;
         best = pick.slice();
@@ -196,18 +201,21 @@ export function revealView(q, { flats = false, leftHanded = false } = {}) {
       const sameNotes = shape && shape.notes.length === notes.length && shape.notes.every((n, i) => n === notes[i]);
       placed = sameNotes
         ? shape.frets.map((f, s) => (f === null ? null : { s, f, midi: STANDARD_TUNING[s] + f })).filter(Boolean)
-        : placeOnFretboard(notes);
+        : placeOnFretboard(notes, { distinct: true });
     } else {
-      placed = placeOnFretboard(notes);
+      const withTonic = show.tonic !== undefined && !notes.includes(show.tonic) ? [...notes, show.tonic] : notes;
+      placed = placeOnFretboard(withTonic, { distinct: q.dir === 'harmonic' });
     }
-    const marks = placed.map((p) => {
+    const seen = new Set();
+    const marks = [];
+    placed.forEach((p) => {
+      const key = p.s + ':' + p.f;
+      if (seen.has(key)) return;
+      seen.add(key);
       const i = notes.indexOf(p.midi);
-      return { ...p, label: labelFor(p.midi, i, q, flats), color: color(i, p.midi) };
+      if (i === -1) marks.push({ ...p, label: '1', color: 'var(--muted)' });
+      else marks.push({ ...p, label: labelFor(p.midi, i, q, flats), color: color(i, p.midi) });
     });
-    if (show.tonic !== undefined) {
-      const tp = placeOnFretboard([show.tonic])[0];
-      if (tp && !marks.some((m) => m.s === tp.s && m.f === tp.f)) marks.push({ ...tp, label: '1', color: 'var(--muted)' });
-    }
     const fr = marks.map((m) => m.f);
     view = fretboard({ marks, leftHanded, focusFret: fr.length ? (Math.min(...fr) + Math.max(...fr)) / 2 : 0 });
   } else {
@@ -240,7 +248,7 @@ export function answerInput(q, { onAnswer, leftHanded = false } = {}) {
   };
   let view;
   if (q.inst === 'guitar') {
-    const marks = ref.map((m) => ({ ...placeOnFretboard([m])[0], label: '●', color: 'var(--muted)' }));
+    const marks = placeOnFretboard(ref).map((p) => ({ ...p, label: '●', color: 'var(--muted)' }));
     view = fretboard({ marks, leftHanded, onTap: tap, focusFret: marks[0]?.f ?? 3 });
   } else {
     const marks = {};
