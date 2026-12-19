@@ -1,6 +1,6 @@
 // Offline support: precache the app, then serve from cache and refresh in the background.
 // The FILES list and CACHE name are rewritten by `npm run sw` (tools/build-sw.mjs).
-const CACHE = 'earmap-c74cf7064e';
+const CACHE = 'earmap-a3f4c02eb5';
 const FILES = [
   "./",
   "./index.html",
