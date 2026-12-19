@@ -103,6 +103,7 @@ export function context() {
  */
 export async function unlock() {
   const c = context();
+  allowWithSilentSwitch();
   if (c.state !== 'running') await c.resume();
   const b = c.createBuffer(1, 1, c.sampleRate);
   const s = c.createBufferSource();
@@ -110,6 +111,40 @@ export async function unlock() {
   s.connect(c.destination);
   s.start(0);
   return c.state === 'running';
+}
+
+// iPhone: Web Audio is muted by the ring/silent switch unless the page plays as media.
+// Safari 17+ exposes navigator.audioSession; older versions need a looping silent <audio> element.
+let silentEl = null;
+function allowWithSilentSwitch() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+  } catch {
+    /* not supported */
+  }
+  if (silentEl || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+  silentEl = document.createElement('audio');
+  silentEl.setAttribute('x-webkit-airplay', 'deny');
+  silentEl.preload = 'auto';
+  silentEl.loop = true;
+  silentEl.src = silentWav();
+  silentEl.play().catch(() => {});
+}
+
+function silentWav() {
+  // 0.5 s of silence, 8 kHz mono 8-bit.
+  const n = 4000;
+  const b = new Uint8Array(44 + n);
+  const v = new DataView(b.buffer);
+  const str = (o, t) => [...t].forEach((ch, i) => (b[o + i] = ch.charCodeAt(0)));
+  str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVEfmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  str(36, 'data'); v.setUint32(40, n, true);
+  b.fill(128, 44);
+  let bin = '';
+  b.forEach((x) => (bin += String.fromCharCode(x)));
+  return 'data:audio/wav;base64,' + btoa(bin);
 }
 
 export function now() {

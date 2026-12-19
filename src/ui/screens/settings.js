@@ -47,6 +47,7 @@ export function settingsScreen(root) {
   main.append(h('div.section-title', 'Practice'));
   main.append(h('div.panel',
     h('div.row', h('span.lbl', 'Questions per session'), seg([[10, '10'], [20, '20'], [30, '30']], 'sessionLength')),
+    h('div.row', h('span.lbl', 'Daily goal', h('span.hint', 'Answers per day')), seg([[0, 'Off'], [30, '30'], [50, '50'], [100, '100']], 'dailyGoal')),
     h('div.row', h('span.lbl', 'Answer with', h('span.hint', 'Tap the fretboard / keyboard where it makes sense')),
       seg([['buttons', 'Buttons'], ['instrument', 'Instrument']], 'answerMode')),
     toggle('autoAdvance', 'Auto-advance', 'Move on after a right answer'),

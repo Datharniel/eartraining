@@ -11,6 +11,7 @@ export const DEFAULTS = {
   solfege: false, // show Do Re Mi next to scale degrees
   leftHanded: false,
   answerMode: 'buttons', // 'buttons' | 'instrument'
+  dailyGoal: 50, // answers per day, 0 = off
 };
 
 let state = load();

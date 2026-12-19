@@ -51,10 +51,12 @@ Each milestone ends with something usable. Tick boxes as you go.
 - [x] Custom drills: build your own set of items
 
 ## M5 — Polish & reach
-- [ ] Daily goal + reminder (where the platform allows)
-- [ ] Export/import progress (JSON)
+- [x] Daily goal + streak
+- [ ] Reminders (needs push notifications; limited on iOS PWAs)
+- [x] Export/import progress (JSON)
 - [ ] Sampled sound packs: grand/upright piano, clean/distorted/nylon guitar
-- [ ] Accessibility: screen reader labels, colour-blind safe feedback
+- [x] Accessibility: screen reader labels, colour-blind safe feedback, reduced motion
+- [x] iPhone silent-switch fix, first-run tips, social preview image
 - [ ] Portuguese translation
 - [ ] Link Fretmap ↔ Earmap (open a chord/scale from one in the other)
 - [ ] Decide on Capacitor wrapper for app stores

@@ -126,3 +126,18 @@ Composition tie-in: after each answer, a "hear it in a song" hint (e.g. "P4 up =
 - Installs on my phone and works offline
 - I use it 10 minutes a day for two weeks without hitting a bug that stops a session
 - Stats show measurable improvement on at least one exercise
+
+## 8. Decisions taken during the first build (Dec 2026)
+
+- **Synthesized sound, not samples.** The build environment had no access to sample libraries, and synthesis keeps the app tiny and offline from the first load. Every note is unit-tested for tuning. The piano's string stiffness (inharmonicity) is kept subtle because stronger values pulled the perceived pitch up to 20 cents sharp.
+- **Key stays put for 4 questions** in scale degrees, so you hear a full cadence on a new key and just the tonic chord after that.
+- **Microphone grading is octave-independent** (any octave of the target counts) and ignores input while the app's own sound is ringing.
+- **Custom drills don't unlock levels**, so levels keep meaning something.
+- **Multi-part answers** (progressions, melodies) score per chord/note for the adaptive engine, and per question for the session score.
+
+## 9. Open questions for Daniel
+
+- App name: the repo is `eartraining`, the app calls itself **Earmap** (to pair with Fretmap). Keep, or rename?
+- Portuguese translation: worth doing next? Best done together so the wording is right.
+- Sampled sounds: if you have (or record) guitar/piano samples you're happy to share, they can replace or complement the synths.
+- Fretmap ↔ Earmap deep links need a small change in Fretmap too.

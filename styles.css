@@ -173,3 +173,9 @@ input[type='range'] { accent-color: var(--focus); width: 140px; }
 .fretboard, .keyboard { max-width: 100%; }
 main { min-width: 0; }
 #app { overflow-x: hidden; }
+/* Not colour alone: right/wrong also get a mark. */
+.ans.correct::before { content: '✓'; font-size: 13px; line-height: 1; }
+.ans.wrong::before { content: '✗'; font-size: 13px; line-height: 1; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

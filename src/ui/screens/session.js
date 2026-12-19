@@ -33,7 +33,7 @@ export function sessionScreen(root, [id, levelStr]) {
   const chips = h('div.note-chips');
   const answers = h('div.answers');
   const input = h('div.instrument-input');
-  const feedback = h('div.feedback');
+  const feedback = h('div.feedback', { 'aria-live': 'polite' });
   const main = h('main',
     h('div', { style: { textAlign: 'center', color: 'var(--muted)', fontSize: '13px', marginTop: '-4px' } }, custom ? `${meta.title} · Custom` : `${meta.title} · Level ${level + 1}: ${ex.levels[level].name}`),
     h('div.prompt', promptQ, promptCtx, playBtn),
@@ -88,7 +88,7 @@ export function sessionScreen(root, [id, levelStr]) {
     const choices = ex.choices(level, q);
     answers.className = 'answers' + (choices.some((c) => String(c.label).length > 4) ? ' wide' : '');
     answers.replaceChildren(...choices.map((c, i) => {
-      const b = h('button.ans', { 'data-id': c.id, onclick: () => answer(c.id) }, c.label, c.sub ? h('small', c.sub) : null);
+      const b = h('button.ans', { 'data-id': c.id, 'aria-label': c.sub ? `${c.label}, ${c.sub}` : String(c.label), onclick: () => answer(c.id) }, c.label, c.sub ? h('small', c.sub) : null);
       b.title = `Key ${i < 9 ? i + 1 : i === 9 ? 0 : ''}`;
       return b;
     }));
