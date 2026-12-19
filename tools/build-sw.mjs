@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { join, relative } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
-const include = ['index.html', 'styles.css', 'manifest.webmanifest', 'src', 'icons'];
+const include = ['index.html', 'styles.css', 'manifest.webmanifest', 'src', 'icons', 'sounds'];
 const files = [];
 const walk = (p) => {
   if (statSync(p).isDirectory()) readdirSync(p).sort().forEach((f) => walk(join(p, f)));

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 — real instruments, livelier look
+- Real recorded sounds: Salamander Grand Piano and University of Iowa acoustic guitar, each note pitch-corrected and loudness-matched (synth voices remain as a fallback)
+- Tap a level to start it straight away
+- Custom practice moved to its own page
+- New look: coloured exercise cards, a listening "stage" with animated play button and sound bars, answer buttons that fill the row evenly, coloured right/wrong feedback
+
 ## 0.5.0 — polish
 - Daily goal and day streak on the home screen
 - First-run welcome tips

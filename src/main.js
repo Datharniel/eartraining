@@ -5,7 +5,7 @@ import { route, mount } from './ui/router.js';
 import { homeScreen } from './ui/screens/home.js';
 import { soundCheckScreen } from './ui/screens/soundcheck.js';
 import { settingsScreen } from './ui/screens/settings.js';
-import { exerciseScreen } from './ui/screens/exercise.js';
+import { exerciseScreen, customScreen } from './ui/screens/exercise.js';
 import { sessionScreen } from './ui/screens/session.js';
 import { resultsScreen } from './ui/screens/results.js';
 import { statsScreen } from './ui/screens/stats.js';
@@ -16,6 +16,7 @@ route(/^$/, homeScreen);
 route(/^sound$/, soundCheckScreen);
 route(/^settings$/, settingsScreen);
 route(/^ex\/([a-z]+)$/, exerciseScreen);
+route(/^custom\/([a-z]+)$/, customScreen);
 route(/^play\/([a-z]+)\/(\d+|custom)$/, sessionScreen);
 route(/^results$/, resultsScreen);
 route(/^stats$/, statsScreen);
@@ -68,6 +69,15 @@ onChange((s, patch) => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 applyTheme();
 mount(document.getElementById('app'));
+
+// Start fetching the recorded instrument early (decoding works before the first tap).
+try {
+  const inst = settings().instrument;
+  if (inst !== 'piano') audio.loadSamples('guitar');
+  if (inst !== 'guitar') audio.loadSamples('piano');
+} catch {
+  /* no Web Audio */
+}
 
 if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register('sw.js').catch(() => {});

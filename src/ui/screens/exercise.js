@@ -1,25 +1,34 @@
-// Exercise intro: pick a level, then start.
-import { h } from '../dom.js';
+// Exercise intro: tap a level to start it.
+import { h, icon } from '../dom.js';
 import { go } from '../router.js';
 import { header, instrumentSwitch } from './common.js';
 import { exercise, playRoute } from '../../trainer/registry.js';
 import { customConfig, saveCustom } from '../../trainer/custom.js';
-import { exState, setLevel, levelStats, unlockAll, UNLOCK_WINDOW } from '../../trainer/progress.js';
+import { exState, setLevel, levelStats, unlockAll, exerciseSummary, UNLOCK_WINDOW } from '../../trainer/progress.js';
 
 export function exerciseScreen(root, [id]) {
   const meta = exercise(id);
   if (!meta?.available) return go('');
   const ex = meta.module;
+  root.style.setProperty('--accent', meta.color);
   root.append(header(meta.title, { backTo: '' }));
   const main = h('main');
   root.append(main);
 
+  const sum = exerciseSummary(id);
+  const st0 = exState(id);
+  main.append(h('section.hero',
+    h('div.badge', meta.badge),
+    h('div', h('h2', meta.title), h('p', meta.blurb)),
+    h('div.stats',
+      h('div.stat', h('b', sum?.attempts ? `${sum.accuracy}%` : '–'), h('span', 'accuracy')),
+      h('div.stat', h('b', `${st0.unlocked + 1}/${ex.levels.length}`), h('span', 'levels open')),
+      h('div.stat', h('b', String(sum?.best || 0)), h('span', 'best streak')))));
+
   main.append(h('div.section-title', 'Instrument'), instrumentSwitch());
-  main.append(h('div.section-title', 'Level'));
+  main.append(h('div.section-title', 'Tap a level to start'));
   const list = h('div.list');
   main.append(list);
-
-  const start = h('button.btn.big.wide', { style: { marginTop: '18px' }, onclick: () => go(playRoute(id, exState(id).level)) }, 'Start');
 
   const paint = () => {
     list.replaceChildren();
@@ -27,16 +36,17 @@ export function exerciseScreen(root, [id]) {
     ex.levels.forEach((lv, i) => {
       const locked = i > st.unlocked;
       const { n, accuracy } = levelStats(id, i);
-      const selected = i === st.level;
-      list.append(h('button.card', {
+      list.append(h('button.level' + (i === st.level && !locked ? '.current' : ''), {
         disabled: locked,
-        'aria-pressed': String(selected),
-        style: selected ? { boxShadow: 'inset 0 0 0 2px var(--focus)' } : {},
-        onclick: () => { setLevel(id, i); paint(); },
+        'aria-label': `Level ${i + 1}: ${lv.name}${locked ? ' (locked)' : ''}`,
+        onclick: () => { setLevel(id, i); go(playRoute(id, i)); },
       },
-      h('div.badge', { style: { background: locked ? 'var(--chip)' : meta.color, color: locked ? 'var(--muted)' : '#fff' } }, locked ? '🔒' : String(i + 1)),
-      h('div', h('h3', lv.name), h('p', lv.desc)),
-      h('div.meta', locked ? '' : n ? h('b', `${accuracy}%`) : h('span.pill', 'New'), !locked && n ? `last ${n}` : ''),
+      h('div.num', locked ? '🔒' : String(i + 1)),
+      h('div',
+        h('h3', lv.name),
+        h('p', lv.desc),
+        !locked && n ? h('div.bar', h('i', { style: { width: `${accuracy}%`, background: accuracy >= 80 ? 'var(--good)' : 'var(--accent)' } })) : null),
+      h('div.go', locked ? '' : n ? `${accuracy}%` : 'New', locked ? null : icon('play')),
       ));
     });
     const next = st.unlocked + 1;
@@ -50,15 +60,32 @@ export function exerciseScreen(root, [id]) {
   const unlockBtn = h('button.btn.ghost', { style: { marginTop: '8px' }, onclick: () => { unlockAll(id, ex.levels.length); paint(); } }, 'Unlock all levels');
   main.append(hint, unlockBtn);
   paint();
-  if (ex.custom) main.append(customPanel(ex, id));
-  start.style.marginTop = '0';
-  main.append(h('div.sticky-cta', start));
+  if (ex.custom) {
+    main.append(h('div.section-title', 'Your own drill'),
+      h('button.level', { onclick: () => go('custom/' + id) },
+        h('div.num', '✎'),
+        h('div', h('h3', 'Custom practice'), h('p', 'Choose exactly what to train')),
+        h('div.go', icon('play'))));
+  }
+  return () => root.style.removeProperty('--accent');
+}
+
+/** Separate page: pick the items for a custom drill, then start it. */
+export function customScreen(root, [id]) {
+  const meta = exercise(id);
+  if (!meta?.module?.custom) return go('ex/' + id);
+  root.style.setProperty('--accent', meta.color);
+  root.append(header('Custom practice', { backTo: 'ex/' + id }));
+  const main = h('main');
+  root.append(main);
+  main.append(h('p', { style: { margin: '0 2px', color: 'var(--muted)' } }, `${meta.title}: build your own drill.`), customPanel(meta.module, id));
+  return () => root.style.removeProperty('--accent');
 }
 
 function customPanel(ex, id) {
   const cfg = customConfig(ex);
   const chips = h('div.chips');
-  const startBtn = h('button.btn.wide', { style: { marginTop: '12px' }, onclick: () => go(`play/${id}/custom`) }, 'Practise these');
+  const startBtn = h('button.btn.big.wide', { style: { background: 'var(--accent)', borderColor: 'var(--accent)', color: '#fff' }, onclick: () => go(`play/${id}/custom`) }, 'Start practising');
   const paint = () => {
     startBtn.disabled = cfg.items.length < 2;
     for (const c of chips.children) c.setAttribute('aria-pressed', String(cfg.items.includes(c.dataset.id)));
@@ -73,7 +100,7 @@ function customPanel(ex, id) {
       },
     }, ex.custom.label(it)));
   }
-  const panel = h('div.panel', { style: { marginTop: '6px' } }, chips);
+  const panel = h('div.panel', chips);
   const o = ex.custom.options;
   if (o) {
     const seg = h('div.seg', { style: { marginTop: '12px' } });
@@ -84,8 +111,9 @@ function customPanel(ex, id) {
     paintSeg();
     panel.append(h('div', { style: { fontSize: '13px', color: 'var(--muted)', marginTop: '12px' } }, o.label), seg);
   }
-  panel.append(startBtn);
   paint();
-  return h('div', h('div.section-title', 'Custom practice'), panel,
-    h('p', { style: { color: 'var(--muted)', fontSize: '13px', margin: '8px 2px 0' } }, 'Pick at least two. Custom sessions train your weak spots but don’t unlock levels.'));
+  return h('div',
+    h('div.section-title', 'Pick at least two'), panel,
+    h('p', { style: { color: 'var(--muted)', fontSize: '13px', margin: '8px 2px 0' } }, 'Custom sessions still adapt to your weak spots, but they don’t unlock levels.'),
+    h('div.sticky-cta', startBtn));
 }

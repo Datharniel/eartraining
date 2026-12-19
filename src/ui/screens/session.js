@@ -34,10 +34,13 @@ export function sessionScreen(root, [id, levelStr]) {
   const answers = h('div.answers');
   const input = h('div.instrument-input');
   const feedback = h('div.feedback', { 'aria-live': 'polite' });
-  const main = h('main',
-    h('div', { style: { textAlign: 'center', color: 'var(--muted)', fontSize: '13px', marginTop: '-4px' } }, custom ? `${meta.title} · Custom` : `${meta.title} · Level ${level + 1}: ${ex.levels[level].name}`),
-    h('div.prompt', promptQ, promptCtx, playBtn),
-    extras, chips, answers, input, feedback);
+  const viz = h('div.viz', { 'aria-hidden': 'true' }, Array.from({ length: 7 }, () => h('i')));
+  const stage = h('section.stage',
+    h('div.stage-label', custom ? `${meta.title} · Custom` : `${meta.title} · Level ${level + 1}: ${ex.levels[level].name}`),
+    promptQ, h('div', promptCtx),
+    h('div.play-wrap', playBtn), viz, extras);
+  const main = h('main.session', stage, chips, answers, input, feedback);
+  root.style.setProperty('--accent', meta.color);
   root.append(top, main);
 
   let q = null;
@@ -47,9 +50,9 @@ export function sessionScreen(root, [id, levelStr]) {
 
   const setPlaying = (end) => {
     playingUntil = end || 0;
-    playBtn.classList.add('playing');
+    stage.classList.add('playing');
     const ms = Math.max(200, (playingUntil - audio.now()) * 1000);
-    setTimeout(() => { if (audio.now() >= playingUntil - 0.05) playBtn.classList.remove('playing'); }, ms);
+    setTimeout(() => { if (audio.now() >= playingUntil - 0.05) stage.classList.remove('playing'); }, ms);
   };
 
   function play() {
@@ -133,7 +136,7 @@ export function sessionScreen(root, [id, levelStr]) {
     if (q.resolve) actions.push(h('button.btn.ghost', { onclick: () => { cancelAdvance(); audio.stopAll(); setPlaying(q.resolve()); } }, 'Resolve'));
     actions.push(h('button.btn', { onclick: nextQuestion }, session.results.length >= session.length ? 'Finish' : 'Next'));
     const hint = q.hint?.();
-    const panel = h('div.panel',
+    const panel = h('div.panel' + (ok ? '.good' : '.bad'),
       h('div.verdict' + (ok ? '.good' : '.bad'), ok ? 'Right!' : 'Not quite'),
       h('div', q.describe()),
       hint ? h('div.detail', hint) : null,
@@ -166,6 +169,7 @@ export function sessionScreen(root, [id, levelStr]) {
   nextQuestion();
 
   return () => {
+    root.style.removeProperty('--accent');
     disposed = true;
     clearTimeout(advanceTimer);
     window.removeEventListener('keydown', onKey);

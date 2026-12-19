@@ -6,17 +6,19 @@ export const INSTRUMENTS = {
   guitar: {
     name: 'Guitar',
     render: (f, sr) => renderGuitar(f, sr),
-    release: 0.09, // fingers muting the strings
+    release: 0.12, // fingers muting the strings
     strum: 0.028, // seconds between strings in a chord (low → high)
     gain: 0.9,
+    sampleLevel: 1.4, // samples are normalised to RMS 0.12
     range: [40, 76], // E2–E5
   },
   piano: {
     name: 'Piano',
     render: (f, sr) => renderPiano(f, sr),
-    release: 0.22, // damper
+    release: 0.3, // damper
     strum: 0.004, // tiny human spread
     gain: 0.85,
+    sampleLevel: 1.9,
     range: [48, 84], // C3–C6
   },
 };
@@ -27,6 +29,9 @@ let dry = null;
 let wet = null;
 const buses = {};
 const cache = { guitar: new Map(), piano: new Map() };
+// Recorded samples (sounds/manifest.json). Until they load, the synthesized voices are used.
+const samples = {};
+let manifestPromise = null;
 const active = new Set();
 let current = 'guitar';
 
@@ -70,12 +75,57 @@ function build() {
   g1.connect(g2).connect(g3).connect(gOut);
   gOut.connect(dry);
   gOut.connect(wet);
-  buses.guitar = g1;
+  buses.guitarSynth = g1;
 
-  const pOut = ctx.createGain();
-  pOut.connect(dry);
-  pOut.connect(wet);
-  buses.piano = pOut;
+  // Recorded instruments need no body EQ: straight into the room.
+  for (const name of ['guitar', 'piano', 'pianoSynth']) {
+    const g = ctx.createGain();
+    g.connect(dry);
+    g.connect(wet);
+    buses[name] = g;
+  }
+  wet.gain.value = 0.2;
+}
+
+function asset(path) {
+  return new URL(path, document.baseURI).href;
+}
+
+/** Load and decode the recorded samples for an instrument. Safe to call repeatedly. */
+export function loadSamples(inst) {
+  if (samples[inst]) return samples[inst].ready;
+  const entry = { notes: null, failed: false };
+  manifestPromise ||= fetch(asset('sounds/manifest.json')).then((r) => r.json());
+  entry.ready = manifestPromise
+    .then((m) => Promise.all(m.instruments[inst].map(async (n) => {
+      const data = await (await fetch(asset('sounds/' + n.file))).arrayBuffer();
+      const buf = await new Promise((ok, err) => context().decodeAudioData(data, ok, err));
+      return { ...n, buffer: buf };
+    })))
+    .then((notes) => {
+      entry.notes = notes;
+    })
+    .catch(() => {
+      entry.failed = true;
+    });
+  samples[inst] = entry;
+  return entry.ready;
+}
+
+export function samplesReady(inst) {
+  return !!samples[inst]?.notes;
+}
+
+/** Nearest recorded note; on a tie, prefer pitching a higher sample down (sounds more natural). */
+function nearestSample(inst, midi) {
+  const notes = samples[inst]?.notes;
+  if (!notes) return null;
+  let best = null;
+  for (const n of notes) {
+    const d = Math.abs(n.midi - midi);
+    if (!best || d < Math.abs(best.midi - midi) || (d === Math.abs(best.midi - midi) && n.midi > best.midi)) best = n;
+  }
+  return best;
 }
 
 function roomImpulse(c, seconds) {
@@ -181,15 +231,19 @@ function buffer(inst, midi) {
 /** Render notes ahead of time in small chunks so the first question plays instantly. */
 export function prewarm(inst = current, [lo, hi] = INSTRUMENTS[inst].range, onDone) {
   context();
-  const notes = [];
-  for (let m = lo; m <= hi; m++) if (!cache[inst].has(m)) notes.push(m);
-  const step = () => {
-    const t0 = performance.now();
-    while (notes.length && performance.now() - t0 < 12) buffer(inst, notes.shift());
-    if (notes.length) setTimeout(step, 0);
-    else if (onDone) onDone();
-  };
-  step();
+  loadSamples(inst).then(() => {
+    if (!samples[inst].failed) return onDone?.();
+    // No recordings (offline on first visit, or blocked): render the synthesized voice instead.
+    const notes = [];
+    for (let m = lo; m <= hi; m++) if (!cache[inst].has(m)) notes.push(m);
+    const step = () => {
+      const t0 = performance.now();
+      while (notes.length && performance.now() - t0 < 12) buffer(inst, notes.shift());
+      if (notes.length) setTimeout(step, 0);
+      else onDone?.();
+    };
+    step();
+  });
 }
 
 /**
@@ -200,16 +254,29 @@ export function note(midi, { when, dur = 1.2, vel = 0.8, inst = current } = {}) 
   const c = context();
   const t = Math.max(when ?? c.currentTime + 0.02, c.currentTime);
   const src = c.createBufferSource();
-  src.buffer = buffer(inst, midi);
   const g = c.createGain();
-  const level = INSTRUMENTS[inst].gain * (0.35 + 0.65 * vel);
+  let level = INSTRUMENTS[inst].gain * (0.35 + 0.65 * vel);
+  let offset = 0;
+  let bus;
+  const s = nearestSample(inst, midi);
+  if (s) {
+    // Recorded note, shifted to the exact pitch (corrects the recording's own tuning too).
+    src.buffer = s.buffer;
+    src.playbackRate.value = Math.pow(2, (midi - s.midi - s.cents / 100) / 12);
+    offset = Math.max(0, s.onset - 0.004);
+    level *= s.gain * INSTRUMENTS[inst].sampleLevel;
+    bus = buses[inst];
+  } else {
+    src.buffer = buffer(inst, midi);
+    bus = buses[inst + 'Synth'];
+  }
   g.gain.setValueAtTime(level, t);
   const rel = INSTRUMENTS[inst].release;
   const end = t + dur;
   g.gain.setValueAtTime(level, end);
   g.gain.setTargetAtTime(0, end, rel / 3);
-  src.connect(g).connect(buses[inst]);
-  src.start(t);
+  src.connect(g).connect(bus);
+  src.start(t, offset);
   src.stop(end + rel * 3);
   const voice = { src, g };
   active.add(voice);

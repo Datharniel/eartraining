@@ -1,6 +1,6 @@
 // Offline support: precache the app, then serve from cache and refresh in the background.
 // The FILES list and CACHE name are rewritten by `npm run sw` (tools/build-sw.mjs).
-const CACHE = 'earmap-a3f4c02eb5';
+const CACHE = 'earmap-4f6aad90c3';
 const FILES = [
   "./",
   "./index.html",
@@ -50,7 +50,43 @@ const FILES = [
   "./icons/icon-512.png",
   "./icons/icon.svg",
   "./icons/maskable-512.png",
-  "./icons/maskable.svg"
+  "./icons/maskable.svg",
+  "./sounds/CREDITS.md",
+  "./sounds/guitar/40.mp3",
+  "./sounds/guitar/43.mp3",
+  "./sounds/guitar/46.mp3",
+  "./sounds/guitar/49.mp3",
+  "./sounds/guitar/52.mp3",
+  "./sounds/guitar/55.mp3",
+  "./sounds/guitar/58.mp3",
+  "./sounds/guitar/61.mp3",
+  "./sounds/guitar/64.mp3",
+  "./sounds/guitar/67.mp3",
+  "./sounds/guitar/70.mp3",
+  "./sounds/guitar/73.mp3",
+  "./sounds/guitar/74.mp3",
+  "./sounds/manifest.json",
+  "./sounds/piano/36.mp3",
+  "./sounds/piano/39.mp3",
+  "./sounds/piano/42.mp3",
+  "./sounds/piano/45.mp3",
+  "./sounds/piano/48.mp3",
+  "./sounds/piano/51.mp3",
+  "./sounds/piano/54.mp3",
+  "./sounds/piano/57.mp3",
+  "./sounds/piano/60.mp3",
+  "./sounds/piano/63.mp3",
+  "./sounds/piano/66.mp3",
+  "./sounds/piano/69.mp3",
+  "./sounds/piano/72.mp3",
+  "./sounds/piano/75.mp3",
+  "./sounds/piano/78.mp3",
+  "./sounds/piano/81.mp3",
+  "./sounds/piano/84.mp3",
+  "./sounds/piano/87.mp3",
+  "./sounds/piano/90.mp3",
+  "./sounds/piano/93.mp3",
+  "./sounds/piano/96.mp3"
 ];
 
 self.addEventListener('install', (e) => {

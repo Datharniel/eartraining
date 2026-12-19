@@ -1,0 +1,247 @@
+{
+ "sampleRate": 44100,
+ "instruments": {
+  "piano": [
+   {
+    "midi": 36,
+    "file": "piano/36.mp3",
+    "cents": 3.6,
+    "onset": 0.007,
+    "gain": 1.17
+   },
+   {
+    "midi": 39,
+    "file": "piano/39.mp3",
+    "cents": 4.7,
+    "onset": 0.005,
+    "gain": 0.959
+   },
+   {
+    "midi": 42,
+    "file": "piano/42.mp3",
+    "cents": 0.6,
+    "onset": 0,
+    "gain": 0.926
+   },
+   {
+    "midi": 45,
+    "file": "piano/45.mp3",
+    "cents": 1.5,
+    "onset": 0.009,
+    "gain": 1.157
+   },
+   {
+    "midi": 48,
+    "file": "piano/48.mp3",
+    "cents": -1.7,
+    "onset": 0.009,
+    "gain": 1.021
+   },
+   {
+    "midi": 51,
+    "file": "piano/51.mp3",
+    "cents": -0.6,
+    "onset": 0.012,
+    "gain": 0.964
+   },
+   {
+    "midi": 54,
+    "file": "piano/54.mp3",
+    "cents": -0.4,
+    "onset": 0.006,
+    "gain": 1.813
+   },
+   {
+    "midi": 57,
+    "file": "piano/57.mp3",
+    "cents": 4.1,
+    "onset": 0.009,
+    "gain": 2.429
+   },
+   {
+    "midi": 60,
+    "file": "piano/60.mp3",
+    "cents": 2.3,
+    "onset": 0.013,
+    "gain": 1.015
+   },
+   {
+    "midi": 63,
+    "file": "piano/63.mp3",
+    "cents": 5.1,
+    "onset": 0.013,
+    "gain": 1.313
+   },
+   {
+    "midi": 66,
+    "file": "piano/66.mp3",
+    "cents": -0.2,
+    "onset": 0.011,
+    "gain": 1.248
+   },
+   {
+    "midi": 69,
+    "file": "piano/69.mp3",
+    "cents": 5.8,
+    "onset": 0.012,
+    "gain": 1.636
+   },
+   {
+    "midi": 72,
+    "file": "piano/72.mp3",
+    "cents": 6.3,
+    "onset": 0.006,
+    "gain": 2.915
+   },
+   {
+    "midi": 75,
+    "file": "piano/75.mp3",
+    "cents": 4.6,
+    "onset": 0.01,
+    "gain": 2.188
+   },
+   {
+    "midi": 78,
+    "file": "piano/78.mp3",
+    "cents": 5,
+    "onset": 0.012,
+    "gain": 1.555
+   },
+   {
+    "midi": 81,
+    "file": "piano/81.mp3",
+    "cents": 8,
+    "onset": 0.007,
+    "gain": 2.208
+   },
+   {
+    "midi": 84,
+    "file": "piano/84.mp3",
+    "cents": 11.5,
+    "onset": 0.01,
+    "gain": 3.105
+   },
+   {
+    "midi": 87,
+    "file": "piano/87.mp3",
+    "cents": 10.5,
+    "onset": 0.006,
+    "gain": 2.098
+   },
+   {
+    "midi": 90,
+    "file": "piano/90.mp3",
+    "cents": 13.9,
+    "onset": 0.008,
+    "gain": 3.175
+   },
+   {
+    "midi": 93,
+    "file": "piano/93.mp3",
+    "cents": 15.2,
+    "onset": 0.011,
+    "gain": 4.704
+   },
+   {
+    "midi": 96,
+    "file": "piano/96.mp3",
+    "cents": 24,
+    "onset": 0.008,
+    "gain": 3.918
+   }
+  ],
+  "guitar": [
+   {
+    "midi": 40,
+    "file": "guitar/40.mp3",
+    "cents": -2.3,
+    "onset": 0.049,
+    "gain": 0.571
+   },
+   {
+    "midi": 43,
+    "file": "guitar/43.mp3",
+    "cents": -3.5,
+    "onset": 0.048,
+    "gain": 0.593
+   },
+   {
+    "midi": 46,
+    "file": "guitar/46.mp3",
+    "cents": -1.7,
+    "onset": 0.05,
+    "gain": 0.555
+   },
+   {
+    "midi": 49,
+    "file": "guitar/49.mp3",
+    "cents": -1.7,
+    "onset": 0.047,
+    "gain": 0.704
+   },
+   {
+    "midi": 52,
+    "file": "guitar/52.mp3",
+    "cents": -1.9,
+    "onset": 0.042,
+    "gain": 0.503
+   },
+   {
+    "midi": 55,
+    "file": "guitar/55.mp3",
+    "cents": -2.5,
+    "onset": 0.047,
+    "gain": 0.571
+   },
+   {
+    "midi": 58,
+    "file": "guitar/58.mp3",
+    "cents": -1,
+    "onset": 0.046,
+    "gain": 0.692
+   },
+   {
+    "midi": 61,
+    "file": "guitar/61.mp3",
+    "cents": -0.6,
+    "onset": 0.046,
+    "gain": 0.935
+   },
+   {
+    "midi": 64,
+    "file": "guitar/64.mp3",
+    "cents": 1,
+    "onset": 0.05,
+    "gain": 0.888
+   },
+   {
+    "midi": 67,
+    "file": "guitar/67.mp3",
+    "cents": 0,
+    "onset": 0.053,
+    "gain": 1.068
+   },
+   {
+    "midi": 70,
+    "file": "guitar/70.mp3",
+    "cents": 1.4,
+    "onset": 0.051,
+    "gain": 1.035
+   },
+   {
+    "midi": 73,
+    "file": "guitar/73.mp3",
+    "cents": -0.4,
+    "onset": 0.049,
+    "gain": 0.812
+   },
+   {
+    "midi": 74,
+    "file": "guitar/74.mp3",
+    "cents": -0.2,
+    "onset": 0.051,
+    "gain": 0.687
+   }
+  ]
+ }
+}

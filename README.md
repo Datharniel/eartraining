@@ -29,6 +29,10 @@ Earmap is a companion to [Fretmap](https://github.com/Datharniel/fretmap), built
 - **Show me**: every answer is drawn on the fretboard or keyboard
 - **Stats**: weakest answers first, your most common mix-ups, guitar vs piano accuracy, a 14-day chart, daily goal and streak
 
+## Sounds
+
+Real recordings, pitch-corrected note by note: the **Salamander Grand Piano** by Alexander Holm (CC-BY 3.0) and **acoustic guitar** samples from the University of Iowa Electronic Music Studios. See [sounds/CREDITS.md](sounds/CREDITS.md).
+
 ## Privacy
 
 Everything runs in your browser. The microphone is only used in "Sing or play it", only while that screen is open, and nothing is recorded or sent anywhere. Progress is stored on your device; you can export it as a backup from Settings → Your data.
@@ -46,7 +50,8 @@ npm run sw           # refresh the offline cache list before a release
 | Folder | What's in it |
 |---|---|
 | `src/theory` | Notes, intervals, chords (guitar shape finder, piano voicings), keys — pure functions |
-| `src/audio` | Guitar (Karplus-Strong) and piano (additive) synthesis, Web Audio engine, YIN pitch detection, microphone |
+| `src/audio` | Sample playback with per-note tuning, synth fallback (Karplus-Strong guitar, additive piano), Web Audio engine, YIN pitch detection, microphone |
+| `sounds` | Recorded piano and guitar notes plus `manifest.json` (tuning, onset, loudness) |
 | `src/trainer` | Exercises, sessions, adaptive weighting, progress, history, stats |
 | `src/ui` | Screens, router, fretboard and keyboard views |
 
