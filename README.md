@@ -22,3 +22,15 @@ Free, runs in the browser, installs on your phone like an app. No account.
 Made by Daniel Andrade ([Datharniel](https://github.com/Datharniel)). Free for personal and non-commercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE).
 
 Required Notice: Copyright 2026 Daniel Andrade (Datharniel) (https://github.com/Datharniel/eartraining)
+
+## Development
+
+No build step. Serve the folder and open it:
+
+```sh
+npm run serve        # http://localhost:8080
+npm test             # theory + audio tests (Node 20+)
+npm run sw           # refresh the offline cache list before a release
+```
+
+Code layout: `src/theory` (pure music theory), `src/audio` (synthesis, Web Audio, pitch detection), `src/trainer` (exercises, adaptive engine, progress), `src/ui` (screens). See [PLAN.md](PLAN.md).

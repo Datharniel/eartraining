@@ -1,0 +1,66 @@
+// Offline support: precache the app, then serve from cache and refresh in the background.
+// The FILES list and CACHE name are rewritten by `npm run sw` (tools/build-sw.mjs).
+const CACHE = 'earmap-ce660b604d';
+const FILES = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./manifest.webmanifest",
+  "./src/audio/dsp.js",
+  "./src/audio/engine.js",
+  "./src/audio/pitch.js",
+  "./src/main.js",
+  "./src/store.js",
+  "./src/theory/chords.js",
+  "./src/theory/intervals.js",
+  "./src/theory/keys.js",
+  "./src/theory/notes.js",
+  "./src/trainer/playback.js",
+  "./src/trainer/progress.js",
+  "./src/trainer/registry.js",
+  "./src/ui/dom.js",
+  "./src/ui/router.js",
+  "./src/ui/screens/common.js",
+  "./src/ui/screens/home.js",
+  "./src/ui/screens/settings.js",
+  "./src/ui/screens/soundcheck.js",
+  "./src/version.js",
+  "./icons/apple-touch-icon.png",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon.svg",
+  "./icons/maskable-512.png",
+  "./icons/maskable.svg"
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (url.origin !== location.origin && !isFont) return;
+  e.respondWith(
+    caches.open(CACHE).then(async (cache) => {
+      const cached = await cache.match(req, { ignoreSearch: url.origin === location.origin });
+      const fresh = fetch(req)
+        .then((res) => {
+          if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+          return res;
+        })
+        .catch(() => cached);
+      return cached || fresh;
+    }),
+  );
+});

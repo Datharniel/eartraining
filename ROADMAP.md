@@ -5,15 +5,16 @@ Each milestone ends with something usable. Tick boxes as you go.
 ## M0 — Foundations
 *Goal: sound comes out of a phone, reliably.*
 
-- [ ] Repo, license, README, GitHub Pages enabled
-- [ ] App shell: `index.html`, dark theme matching Fretmap, mobile layout
-- [ ] Theory engine: notes, intervals, chords, keys — with unit tests
-- [ ] Audio engine: AudioContext, unlock on first tap, scheduled playback
-- [ ] Guitar and piano voices: play any note, interval or chord on either
-- [ ] Instrument switch (guitar / piano) saved in settings
-- [ ] Guitar chord shapes and piano voicings in the theory engine
-- [ ] Sound check screen to hear both instruments
-- [ ] PWA: manifest, icons, service worker, works offline
+- [x] Repo, license, README
+- [ ] GitHub Pages enabled (Settings → Pages → Deploy from branch → main / root)
+- [x] App shell: `index.html`, dark theme matching Fretmap, mobile layout
+- [x] Theory engine: notes, intervals, chords, keys — with unit tests
+- [x] Audio engine: AudioContext, unlock on first tap, scheduled playback
+- [x] Guitar and piano voices: play any note, interval or chord on either
+- [x] Instrument switch (guitar / piano) saved in settings
+- [x] Guitar chord shapes and piano voicings in the theory engine
+- [x] Sound check screen to hear both instruments
+- [x] PWA: manifest, icons, service worker, works offline
 
 ## M1 — Intervals (first playable)
 *Goal: a real practice session on one exercise.*
