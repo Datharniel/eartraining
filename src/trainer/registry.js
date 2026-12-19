@@ -10,7 +10,7 @@ import inversions from './exercises/inversions.js';
 export const EXERCISES = [
   { id: 'intervals', title: 'Intervals', blurb: 'Hear two notes, name the distance', badge: 'P5', color: 'var(--fifth)', module: intervals },
   { id: 'chords', title: 'Chord quality', blurb: 'Major, minor, diminished, sevenths…', badge: 'm7', color: 'var(--seventh)', module: chords },
-  { id: 'degrees', title: 'Scale degrees', blurb: 'Hear the key, then place the note', badge: '♭3', color: 'var(--third)', module: degrees },
+  { id: 'degrees', title: 'Scale degrees', blurb: 'Hear the key, then place the note', badge: '♭3', color: 'var(--third)', onColor: '#1b2128', module: degrees },
   { id: 'inversions', title: 'Inversions', blurb: 'Which note is in the bass?', badge: 'C/E', color: 'var(--seventh)', module: inversions },
   { id: 'progressions', title: 'Progressions', blurb: 'Name chords by Roman numeral', badge: 'IV', color: 'var(--root)', module: progressions },
   { id: 'melody', title: 'Melodic dictation', blurb: 'Play back short phrases', badge: '♪', color: 'var(--ext)', module: melody },

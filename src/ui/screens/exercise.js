@@ -4,13 +4,17 @@ import { go } from '../router.js';
 import { header, instrumentSwitch } from './common.js';
 import { exercise, playRoute } from '../../trainer/registry.js';
 import { customConfig, saveCustom } from '../../trainer/custom.js';
+import { TUTORIALS, tutorialSeen } from '../../trainer/tutorials.js';
 import { exState, setLevel, levelStats, unlockAll, exerciseSummary, UNLOCK_WINDOW } from '../../trainer/progress.js';
 
 export function exerciseScreen(root, [id]) {
   const meta = exercise(id);
   if (!meta?.available) return go('');
   const ex = meta.module;
+  // First visit: show how the exercise works before anything else.
+  if (TUTORIALS[id] && !tutorialSeen(id)) return go('learn/' + id);
   root.style.setProperty('--accent', meta.color);
+  root.style.setProperty('--on-accent', meta.onColor || '#fff');
   root.append(header(meta.title, { backTo: '' }));
   const main = h('main');
   root.append(main);
@@ -23,7 +27,8 @@ export function exerciseScreen(root, [id]) {
     h('div.stats',
       h('div.stat', h('b', sum?.attempts ? `${sum.accuracy}%` : '–'), h('span', 'accuracy')),
       h('div.stat', h('b', `${st0.unlocked + 1}/${ex.levels.length}`), h('span', 'levels open')),
-      h('div.stat', h('b', String(sum?.best || 0)), h('span', 'best streak')))));
+      h('div.stat', h('b', String(sum?.best || 0)), h('span', 'best streak'))),
+    TUTORIALS[id] ? h('button.btn.ghost.how', { onclick: () => go('learn/' + id) }, 'How it works') : null));
 
   main.append(h('div.section-title', 'Instrument'), instrumentSwitch());
   main.append(h('div.section-title', 'Tap a level to start'));
@@ -67,7 +72,10 @@ export function exerciseScreen(root, [id]) {
         h('div', h('h3', 'Custom practice'), h('p', 'Choose exactly what to train')),
         h('div.go', icon('play'))));
   }
-  return () => root.style.removeProperty('--accent');
+  return () => {
+    root.style.removeProperty('--accent');
+    root.style.removeProperty('--on-accent');
+  };
 }
 
 /** Separate page: pick the items for a custom drill, then start it. */
@@ -75,17 +83,21 @@ export function customScreen(root, [id]) {
   const meta = exercise(id);
   if (!meta?.module?.custom) return go('ex/' + id);
   root.style.setProperty('--accent', meta.color);
+  root.style.setProperty('--on-accent', meta.onColor || '#fff');
   root.append(header('Custom practice', { backTo: 'ex/' + id }));
   const main = h('main');
   root.append(main);
   main.append(h('p', { style: { margin: '0 2px', color: 'var(--muted)' } }, `${meta.title}: build your own drill.`), customPanel(meta.module, id));
-  return () => root.style.removeProperty('--accent');
+  return () => {
+    root.style.removeProperty('--accent');
+    root.style.removeProperty('--on-accent');
+  };
 }
 
 function customPanel(ex, id) {
   const cfg = customConfig(ex);
   const chips = h('div.chips');
-  const startBtn = h('button.btn.big.wide', { style: { background: 'var(--accent)', borderColor: 'var(--accent)', color: '#fff' }, onclick: () => go(`play/${id}/custom`) }, 'Start practising');
+  const startBtn = h('button.btn.big.wide', { style: { background: 'var(--accent)', borderColor: 'var(--accent)', color: 'var(--on-accent, #fff)' }, onclick: () => go(`play/${id}/custom`) }, 'Start practising');
   const paint = () => {
     startBtn.disabled = cfg.items.length < 2;
     for (const c of chips.children) c.setAttribute('aria-pressed', String(cfg.items.includes(c.dataset.id)));

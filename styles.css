@@ -193,7 +193,7 @@ main { min-width: 0; }
 .stage .context { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); font-size: 13px; font-weight: 500; }
 .stage .context:empty { display: none; }
 .play-wrap { position: relative; width: 132px; height: 132px; margin: 14px auto 6px; display: grid; place-items: center; }
-.play-wrap .play-btn { margin: 0; width: 104px; height: 104px; background: var(--accent); color: #fff; box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 45%, transparent); position: relative; z-index: 1; }
+.play-wrap .play-btn { margin: 0; width: 104px; height: 104px; background: var(--accent); color: var(--on-accent, #fff); box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 45%, transparent); position: relative; z-index: 1; }
 .play-wrap .play-btn.playing { animation: none; }
 .play-wrap::before, .play-wrap::after { content: ''; position: absolute; inset: 14px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; }
 .stage.playing .play-wrap::before { animation: ring 1.6s ease-out infinite; }
@@ -225,7 +225,7 @@ main { min-width: 0; }
 /* Exercise intro */
 .hero { border-radius: 20px; padding: 18px; margin-top: 4px; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center;
   background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 34%, var(--panel)), var(--panel) 75%); }
-.hero .badge { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: var(--font-cond); font-weight: 700; font-size: 26px; }
+.hero .badge { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: var(--accent); color: var(--on-accent, #fff); font-family: var(--font-cond); font-weight: 700; font-size: 26px; }
 .hero h2 { margin: 0; font-family: var(--font-cond); font-size: 26px; line-height: 1.05; }
 .hero p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .hero .stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -239,7 +239,7 @@ main { min-width: 0; }
 .level:active:not([disabled]) { transform: translateY(1px); }
 .level[disabled] { cursor: default; opacity: .55; }
 .level .num { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--ink); }
-.level.current .num { background: var(--accent); color: #fff; }
+.level.current .num { background: var(--accent); color: var(--on-accent, #fff); }
 .level h3 { margin: 0; font-size: 16px; font-weight: 600; }
 .level p { margin: 2px 0 6px; color: var(--muted); font-size: 13px; }
 .level .bar { height: 5px; }
@@ -265,10 +265,30 @@ main { min-width: 0; }
 .ex-card .foot-row b { color: var(--ink); font-size: 14px; }
 @media (max-width: 340px) { .ex-grid { grid-template-columns: minmax(0, 1fr); } }
 .chips .chip { min-width: 52px; min-height: 40px; font-size: 15px; }
-.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
 .ex-card .badge svg { width: 20px; height: 20px; }
 .ex-card { border: 1px solid color-mix(in srgb, var(--c) 28%, transparent); }
 .session .ans.correct { background: var(--good); border-color: var(--good); color: #fff; }
 .session .ans.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
 .note-chips:empty { display: none; }
-.btn.next-btn { background: var(--accent); border-color: var(--accent); color: #fff; margin-left: auto; padding-inline: 22px; }
+.btn.next-btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); margin-left: auto; padding-inline: 22px; }
+
+/* Tutorial */
+.tut-hero { margin-bottom: 12px; }
+.tut { background: var(--panel); border-radius: 20px; padding: 20px 18px; border: 1.5px solid color-mix(in srgb, var(--accent) 35%, var(--line)); min-height: 300px; display: flex; flex-direction: column; gap: 10px; }
+.tut.playing { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.tut-count { font-size: 12px; font-weight: 600; color: var(--accent); }
+.tut h3 { margin: 0; font-family: var(--font-cond); font-size: 24px; line-height: 1.1; }
+.tut p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.tut-play { align-self: flex-start; background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); margin-top: 6px; padding: 11px 18px; }
+.tut-mock-label { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.tut-mock { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; }
+.tut-chip { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 4px; text-align: center; font-weight: 700; font-size: 17px; transition: background .15s, border-color .15s, transform .15s; }
+.tut-chip.lit { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); transform: scale(1.05); }
+.tut-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 6px; }
+.tut-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--line); cursor: pointer; }
+.tut-dots button.on { background: var(--accent); width: 24px; border-radius: 5px; }
+.tut-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.tut-nav .btn { min-width: 110px; padding-block: 12px; }
+.tut-later { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; }
+.hero .how { grid-column: 1 / -1; justify-self: start; }

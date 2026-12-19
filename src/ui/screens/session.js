@@ -41,6 +41,7 @@ export function sessionScreen(root, [id, levelStr]) {
     h('div.play-wrap', playBtn), viz, extras);
   const main = h('main.session', stage, chips, answers, input, feedback);
   root.style.setProperty('--accent', meta.color);
+  root.style.setProperty('--on-accent', meta.onColor || '#fff');
   root.append(top, main);
 
   let q = null;
@@ -171,6 +172,7 @@ export function sessionScreen(root, [id, levelStr]) {
 
   return () => {
     root.style.removeProperty('--accent');
+    root.style.removeProperty('--on-accent');
     disposed = true;
     clearTimeout(advanceTimer);
     window.removeEventListener('keydown', onKey);

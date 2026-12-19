@@ -1,6 +1,6 @@
 // Offline support: precache the app, then serve from cache and refresh in the background.
 // The FILES list and CACHE name are rewritten by `npm run sw` (tools/build-sw.mjs).
-const CACHE = 'earmap-f980d3a305';
+const CACHE = 'earmap-f2d2317f47';
 const FILES = [
   "./",
   "./index.html",
@@ -31,6 +31,7 @@ const FILES = [
   "./src/trainer/session.js",
   "./src/trainer/srs.js",
   "./src/trainer/stats.js",
+  "./src/trainer/tutorials.js",
   "./src/ui/dom.js",
   "./src/ui/instrument-view.js",
   "./src/ui/router.js",
@@ -44,6 +45,7 @@ const FILES = [
   "./src/ui/screens/settings.js",
   "./src/ui/screens/soundcheck.js",
   "./src/ui/screens/stats.js",
+  "./src/ui/screens/tutorial.js",
   "./src/version.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",

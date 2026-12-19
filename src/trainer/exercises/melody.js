@@ -17,7 +17,7 @@ export default {
   id: 'melody',
   title: 'Melodic dictation',
   levels: [
-    L('Three steps', ['1', '2', '3'], 3, 1, 'Notes 1, 2 and 3, moving by step'),
+    L('First three notes', ['1', '2', '3'], 3, 2, 'Short tunes using 1, 2 and 3'),
     L('Up to 5', ['1', '2', '3', '4', '5'], 4, 2, 'Four notes within 1–5'),
     L('Whole scale', MAJOR, 4, 2, 'Four notes, the full major scale'),
     L('With leaps', MAJOR, 5, 4, 'Five notes, bigger jumps'),
@@ -79,7 +79,7 @@ export default {
       parts: ids.slice(1).map((id) => ({ answer: id, item: id })),
       inst,
       context: `Key of ${pcName(tonicPc, { flats })} ${lv.mode} · starts on 1`,
-      prompt: `Name notes 2 to ${ids.length} in order`,
+      prompt: ids.length === 3 ? 'After the 1, name the next two notes' : `After the 1, name the next ${ids.length - 1} notes in order`,
       play: playWithKey,
       extras: [
         { label: 'Melody only', play: () => playMelody() },

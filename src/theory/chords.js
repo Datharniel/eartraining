@@ -70,6 +70,8 @@ export function pianoVoicing(rootPc, id, { style = 'close', inversion = 0, cente
     const right = chordNotes(root + 12 > center + 7 ? root : root + 12, id, inversion);
     notes = [...left, ...right];
   }
+  // Keep the bass out of the mud: nothing below C2.
+  while (Math.min(...notes) < 36) notes = notes.map((n) => n + 12);
   return [...new Set(notes)].sort((a, b) => a - b);
 }
 

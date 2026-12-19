@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — tutorials and an exercise review
+- "How it works" tutorial for every exercise: 3–4 short steps with playable examples that light up the matching answer buttons. Opens automatically the first time; reopen it from the exercise page
+- Fix: melodic dictation level 1 always had 2 as the first answer (now uses 1, 2 and 3 with small leaps) and its prompt was confusing
+- Fix: piano two-hand voicings could put the bass too low (below C2)
+- New automated review: thousands of generated questions per exercise, level and instrument are checked against their answers
+- Readable text on light accent colours (scale degrees)
+
 ## 0.6.2
 - Updates show up the next time you open the app (no more stale offline copy)
 
