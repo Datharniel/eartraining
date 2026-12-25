@@ -72,6 +72,7 @@ export function homeScreen(root) {
   root.append(
     h('div.foot', 'Free for students. Made by ', h('a', { href: 'https://github.com/Datharniel', target: '_blank', rel: 'noopener' }, 'Datharniel'), ' · companion to ',
       h('a', { href: 'https://datharniel.github.io/fretmap/', target: '_blank', rel: 'noopener' }, 'Fretmap'),
-      h('br'), 'Piano: Salamander Grand Piano (Alexander Holm, CC-BY). Guitar: University of Iowa EMS.'),
+      h('br'), 'Piano: Salamander Grand Piano (Alexander Holm). Guitar: University of Iowa EMS, edited by Nicholaus P. Brosowsky. Both adapted, ',
+      h('a', { href: 'https://creativecommons.org/licenses/by/3.0/', target: '_blank', rel: 'noopener' }, 'CC BY 3.0'), '.'),
   );
 }

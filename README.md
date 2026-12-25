@@ -31,7 +31,7 @@ Earmap is a companion to [Fretmap](https://github.com/Datharniel/fretmap), built
 
 ## Sounds
 
-Real recordings, pitch-corrected note by note: the **Salamander Grand Piano** by Alexander Holm (CC-BY 3.0) and **acoustic guitar** samples from the University of Iowa Electronic Music Studios. See [sounds/CREDITS.md](sounds/CREDITS.md).
+Real recordings, pitch-corrected note by note: the **Salamander Grand Piano** by Alexander Holm (CC-BY 3.0) and **acoustic guitar** samples from the University of Iowa Electronic Music Studios, edited by Nicholaus P. Brosowsky (CC BY 3.0). See [sounds/CREDITS.md](sounds/CREDITS.md).
 
 ## Privacy
 
@@ -64,5 +64,7 @@ Found a bug or have an idea? [Open an issue](https://github.com/Datharniel/eartr
 ## License
 
 Made by Daniel Andrade ([Datharniel](https://github.com/Datharniel)). Free for personal and non-commercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+That licence does not apply to the recordings in `sounds/`, which are by others and stay under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ([credits](sounds/CREDITS.md)).
 
 Required Notice: Copyright 2026 Daniel Andrade (Datharniel) (https://github.com/Datharniel/eartraining)
