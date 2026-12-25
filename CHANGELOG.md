@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Credits: the guitar recordings are CC BY 3.0 (they were listed as MIT), and the app's licence says it does not cover the recordings
+
 ## 0.7.0 — tutorials and an exercise review
 - "How it works" tutorial for every exercise: 3–4 short steps with playable examples that light up the matching answer buttons. Opens automatically the first time; reopen it from the exercise page
 - Fix: melodic dictation level 1 always had 2 as the first answer (now uses 1, 2 and 3 with small leaps) and its prompt was confusing
