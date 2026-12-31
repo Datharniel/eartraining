@@ -1,6 +1,6 @@
 // Offline support: precache the app, then serve from cache and refresh in the background.
 // The FILES list and CACHE name are rewritten by `npm run sw` (tools/build-sw.mjs).
-const CACHE = 'earmap-a8505d9b0e';
+const CACHE = 'earmap-0d9e03b8d3';
 const FILES = [
   "./",
   "./index.html",
@@ -16,6 +16,7 @@ const FILES = [
   "./src/theory/intervals.js",
   "./src/theory/keys.js",
   "./src/theory/notes.js",
+  "./src/theory/tunes.js",
   "./src/trainer/custom.js",
   "./src/trainer/exercises/chords.js",
   "./src/trainer/exercises/degrees.js",

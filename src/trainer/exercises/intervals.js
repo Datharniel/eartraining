@@ -1,6 +1,7 @@
 // Intervals: two notes, name the distance.
 import * as audio from '../../audio/engine.js';
 import { interval, intervalFromSemis, SONG_HINTS } from '../../theory/intervals.js';
+import { tuneFor, tuneSteps } from '../../theory/tunes.js';
 import { noteName } from '../../theory/notes.js';
 import { settings } from '../../store.js';
 
@@ -42,6 +43,9 @@ export default {
     const top = bottom + semis;
     const [first, second] = dir === 'down' ? [top, bottom] : [bottom, top];
     const flats = settings().flats;
+    const songDir = dir === 'down' ? 'down' : 'up';
+    const song = SONG_HINTS[item]?.[songDir];
+    const tune = tuneFor(item, songDir);
     const names = `${noteName(first, { flats })} → ${noteName(second, { flats })}`;
 
     const playNotes = (a, b, when) =>
@@ -61,12 +65,16 @@ export default {
         dir === 'harmonic' ? { label: 'One by one', play: () => audio.sequence([{ notes: bottom, dur: 0.8 }, { notes: top, dur: 1.2 }], { inst }) } : null,
       ].filter(Boolean),
       describe: () => `${interval(item).name} · ${names}`,
-      hint: () => {
-        const h = SONG_HINTS[item];
-        if (!h) return null;
-        const d = dir === 'down' ? 'down' : 'up';
-        return `Think: ${h[d]}`;
+      hint: () => (song ? `Think: ${song}` : null),
+      // A playable excerpt, with the interval on the same notes as the question.
+      tune: tune && {
+        title: tune.title,
+        play: () => audio.sequence(tuneSteps(tune, first, audio.INSTRUMENTS[inst].range), { inst }),
       },
+      // Songs we can't play ourselves: where to listen.
+      listen: song && !(tune && song.startsWith(tune.title))
+        ? `https://www.youtube.com/results?search_query=${encodeURIComponent(song.replace(/[()]/g, ''))}`
+        : null,
       // Hear what your answer would have sounded like, from the same first note.
       playChoice: (choiceId) => {
         const s = interval(choiceId).semis;
