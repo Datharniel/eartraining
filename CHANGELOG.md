@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Intervals: after you answer, play a short tune that contains the interval, on the same notes as the question. Songs that can't be included link to YouTube instead
+- Fix: The Entertainer's minor 6th is between its 3rd and 4th notes, not the 2nd and 3rd
 - Credits: the guitar recordings are CC BY 3.0 (they were listed as MIT), and the app's licence says it does not cover the recordings
 
 ## 0.7.0 — tutorials and an exercise review

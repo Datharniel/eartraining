@@ -140,7 +140,13 @@ export function sessionScreen(root, [id, levelStr]) {
     const panel = h('div.panel' + (ok ? '.good' : '.bad'),
       h('div.verdict' + (ok ? '.good' : '.bad'), ok ? 'Right!' : 'Not quite'),
       h('div', q.describe()),
-      hint ? h('div.detail', hint) : null,
+      hint ? h('div.detail', hint, q.listen
+        ? [' · ', h('a', { href: q.listen, target: '_blank', rel: 'noopener', onclick: () => { cancelAdvance(); audio.stopAll(); } }, 'YouTube ↗')]
+        : null) : null,
+      q.tune ? h('div.actions', h('button.btn.ghost.tune-btn', {
+        'aria-label': `Play ${q.tune.title}`,
+        onclick: () => { cancelAdvance(); audio.stopAll(); setPlaying(q.tune.play()); },
+      }, icon('play'), q.tune.title)) : null,
       h('div.actions', actions));
     const reveal = revealView(q, { flats: settings().flats, leftHanded: settings().leftHanded });
     if (reveal) panel.append(reveal);

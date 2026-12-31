@@ -46,7 +46,7 @@ export const SONG_HINTS = {
   P4: { up: 'Here Comes the Bride', down: 'O Come All Ye Faithful' },
   TT: { up: 'The Simpsons theme', down: 'Black Sabbath (riff)' },
   P5: { up: 'Star Wars theme', down: 'Flintstones theme' },
-  m6: { up: 'The Entertainer (2nd–3rd note)', down: 'Love Story theme' },
+  m6: { up: 'The Entertainer (3rd–4th note)', down: 'Love Story theme' },
   M6: { up: 'My Bonnie Lies Over the Ocean', down: 'Nobody Knows the Trouble I’ve Seen' },
   m7: { up: 'Star Trek theme', down: 'An American in Paris' },
   M7: { up: 'Take On Me (chorus)', down: 'I Love You (Cole Porter)' },

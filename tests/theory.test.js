@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { noteName, parseNote, pitchClass, midiToFreq, freqToMidi, pcName } from '../src/theory/notes.js';
 import { intervalFromSemis, interval, INTERVALS, SONG_HINTS } from '../src/theory/intervals.js';
+import { TUNES, tuneNotes } from '../src/theory/tunes.js';
 import { chordNotes, chordPcs, guitarShape, pianoVoicing, shapeText, CHORDS, STANDARD_TUNING } from '../src/theory/chords.js';
 import { scaleNotes, diatonicChords, cadence, degreeOf } from '../src/theory/keys.js';
 
@@ -95,4 +96,21 @@ test('scales, degrees and diatonic chords', () => {
   assert.deepEqual(sev, ['Imaj7', 'ii7', 'iii7', 'IVmaj7', 'V7', 'vi7', 'viiø7']);
   assert.deepEqual(cadence(0).map((c) => c.rootPc), [0, 5, 7, 0]);
   assert.equal(cadence(9, 'minor')[2].quality, 'maj');
+});
+
+test('tunes: each one contains its interval, on the question’s notes, within range', () => {
+  for (const [id, dirs] of Object.entries(TUNES)) {
+    for (const [dir, tune] of Object.entries(dirs)) {
+      const semis = interval(id).semis * (dir === 'down' ? -1 : 1);
+      for (const [lo, hi] of [[40, 76], [48, 84]]) {
+        for (let first = lo; first <= hi; first++) {
+          if (first + semis < lo || first + semis > hi) continue;
+          const n = tuneNotes(tune, first, [lo, hi]);
+          assert.equal(n[tune.at + 1] - n[tune.at], semis, `${tune.title}`);
+          assert.equal(pitchClass(n[tune.at]), pitchClass(first));
+          assert.ok(Math.min(...n) >= lo && Math.max(...n) <= hi, `${tune.title} from ${first}`);
+        }
+      }
+    }
+  }
 });
